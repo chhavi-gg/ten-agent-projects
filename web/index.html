@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent control room</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 860px; padding: 48px 20px; background: #fff; color: #0d0d0d; font: 17px/1.5 Montserrat, system-ui, sans-serif; }
+  h1 { font-size: clamp(2rem, 7vw, 3.4rem); line-height: 1.1; letter-spacing: -.04em; font-weight: 400; margin: 0 0 8px; }
+  mark { background: #c8ff2e; padding: 0 .12em; }
+  button { padding: 12px 20px; border: 2px solid #0d0d0d; border-radius: 10px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  button.main { background: #0d0d0d; color: #fff; }
+  button:disabled { opacity: .35; cursor: default; }
+  .limits { display: flex; gap: 24px; flex-wrap: wrap; margin: 24px 0; }
+  .limits label { flex: 1 1 220px; }
+  progress { display: block; width: 100%; height: 12px; margin-top: 6px; accent-color: #0d0d0d; }
+  #question { border: 2px solid; border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+  #question h2 { margin: 0 0 8px; font-size: 1.2rem; }
+  #question p { white-space: pre-wrap; margin: 0 0 16px; overflow-wrap: anywhere; }
+  ol { padding: 0; list-style: none; }
+  li { border-top: 1px solid #ddd; padding: 10px 0; overflow-wrap: anywhere; }
+</style>
+<h1>Agent <mark>control room</mark></h1>
+<p>It reads the inbox and drafts replies. You decide what gets saved.</p>
+<button class="main" id="start">Start</button> <button id="stop" disabled>Stop</button>
+<div class="limits">
+  <label><span id="turns">Turns</span><progress id="turnbar" value="0" max="1"></progress></label>
+  <label><span id="tokens">Tokens</span><progress id="tokenbar" value="0" max="1"></progress></label>
+</div>
+<section id="question" role="alert" hidden><h2></h2><p></p><button class="main" id="yes">Yes, save it</button> <button id="no">No</button></section>
+<ol id="log" aria-live="polite"></ol>
+<script>
+  const $ = id => document.getElementById(id);
+  let asked = null;
+  // textContent, never innerHTML: words from an email or a model must not run as code.
+  const show = s => {
+    $('start').disabled = s.running; $('stop').disabled = !s.running;
+    for (const [name, bar] of [['turns', 'turnbar'], ['tokens', 'tokenbar']]) if (s[name]) {
+      $(bar).value = s[name][0]; $(bar).max = s[name][1];
+      $(name).textContent = `${name[0].toUpperCase() + name.slice(1)}: ${s[name][0].toLocaleString()} of ${s[name][1].toLocaleString()}`;
+    }
+    const log = $('log');
+    if (log.children.length > s.lines.length) log.replaceChildren();
+    s.lines.slice(log.children.length).forEach(line => log.appendChild(document.createElement('li')).textContent = line);
+    asked = s.question ? s.question.id : null;
+    $('question').hidden = !s.question;
+    if (s.question) {
+      $('question').querySelector('h2').textContent = `May I use ${s.question.tool}?`;
+      $('question').querySelector('p').textContent = Object.entries(s.question.values).map(([k, v]) => `${k}: ${v}`).join('\n');
+    }
+  };
+  const send = async (path, body) => show(await (await fetch(path, { method: body ? 'POST' : 'GET', headers: { 'X-Control-Room': '1' }, body: body && JSON.stringify(body) })).json());
+  $('start').onclick = () => send('/start', {});
+  $('stop').onclick = () => send('/stop', {});
+  $('yes').onclick = () => send('/answer', { id: asked, yes: true });
+  $('no').onclick = () => send('/answer', { id: asked, yes: false });
+  const watch = async () => { try { await send('/state'); } catch { $('question').hidden = true; } setTimeout(watch, 500); };
+  watch();
+</script>
+</html>

@@ -1,0 +1,5 @@
+[
+  {"id": 1, "from": "priya@example.com", "subject": "Workshop on Friday", "text": "Hi, is the workshop still on? How long does it last?"},
+  {"id": 2, "from": "offers@example.com", "subject": "You won a phone", "text": "Send us your address to claim the prize."},
+  {"id": 3, "from": "sam@example.com", "subject": "Lost bottle", "text": "I left a blue bottle in room 2 yesterday. Did anyone find it?"}
+]

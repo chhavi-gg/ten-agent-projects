@@ -1,0 +1,3 @@
+- Honeybees tell each other where flowers are by dancing.
+- The dance is called the waggle dance. Its angle shows the direction and its length shows the distance.
+- Karl von Frisch explained the dance. He shared a Nobel Prize in 1973.
