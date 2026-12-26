@@ -4,6 +4,14 @@
 
 Ten small projects that show what an AI agent really is: a model, some tools and a loop. No framework, just short Python files you can read. Every one runs **without a key**, using example replies.
 
+| Before you start | |
+| --- | --- |
+| **Who it's for** | People who can read simple Python and want to see what agents do at work |
+| **Know first** | Simple Python. [Agent From Scratch](https://github.com/chhavi-gg/agent-from-scratch) first helps |
+| **Why it matters** | An agent looks things up and gets things done, so mistakes matter more. These projects show both sides |
+| **At the end** | Ten agents, from a guessing game to one with a control room |
+| **Time and cost** | 30 to 90 minutes each, free with the example replies |
+
 ## Start
 
 You need [Python](https://www.python.org/downloads/) 3.10 or newer.
@@ -142,6 +150,20 @@ Then open `http://localhost:8000`.
 
 - The code is tested with written replies, not with a paid key yet. If a step fails for you, please open an issue.
 - Project 9 follows MCP version 2026-07-28 and works with the official `mcp` package in both directions.
+
+## Three ideas to try
+
+- **Easy:** Change project 5 to plan a trip in your own city.
+- **Medium:** Give project 6 five real kinds of email you get, with names removed.
+- **Harder:** Add a rule to project 10 that stops the agent when it spends too much, and prove that it works.
+
+## Where this is used at work
+
+Drafting replies, asking a database and passing work between helpers are typical agent jobs in support, sales and operations.
+
+## Next step
+
+Learn which design fits which problem in [Agent Patterns](https://github.com/chhavi-gg/agent-patterns), then test yours with [Agent Evals](https://github.com/chhavi-gg/agent-evals). The whole route is in [the AI path](https://github.com/chhavi-gg/agentic-ai-learning-path).
 
 ## Check your changes
 
